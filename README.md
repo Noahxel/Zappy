@@ -34,9 +34,9 @@ Teams aim to elevate their players by performing rituals with gathered resources
 - **Elevation Ritual:** A key mechanism where players gather specific stone combinations to level up.
 - **Vision and Sound:** Players have limited vision and can hear broadcasts without knowing the source.
 
-### Communication Protocol
+### GUI protocol
 
-Zappy uses a specialized communication protocol between the server and AI clients:
+The server describes the game to the graphical client with these commands (see `server/include/command.h`):
 
 - **Commands:**
   - `msz`: Request or provide map size.
@@ -51,20 +51,15 @@ Zappy uses a specialized communication protocol between the server and AI client
   - `pbc`: Broadcast a message.
   - `pic`: Notify start of an incantation.
   - `pie`: Notify end of an incantation.
-  - `pfk`: Notify egg laying by a player.
   - `pdr`: Notify resource dropping.
   - `pgt`: Notify resource collecting.
   - `pdi`: Notify death of a player.
   - `enw`: Notify an egg laid by a player.
-  - `eht`: Notify egg hatching.
   - `ebo`: Notify player connection for an egg.
   - `edi`: Notify death of a hatched egg.
   - `sgt`: Request or set time unit.
-  - `sst`: Modify time unit.
+  - `pwa`: List every player with position, level and team.
   - `seg`: Notify end of the game.
-  - `smg`: Send a message from the server.
-  - `suc`: Indicate an unknown command.
-  - `sbp`: Indicate a command parameter.
 
 ## Preview 📸
 
@@ -76,16 +71,22 @@ Zappy uses a specialized communication protocol between the server and AI client
 2. **Graphical Client (`zappy_gui`):** Visualizes the game world.
 3. **AI Client (`zappy_ai`):** Controls a player autonomously.
 
-### Installation and Usage 💾
+### Build and run
 
-1. **Compile the Project:**
-   - Run `make` in the project's root directory.
-2. **Running the Server:**
-   - Execute `./zappy_server` with appropriate flags.
-3. **Connecting Clients:**
-   - Launch `zappy_ai` and `zappy_gui` to interact with the game world.
+```bash
+make
+./zappy_server -p 4242 -x 10 -y 10 -n red blue -c 6 -f 100
+./zappy_gui -p 4242 -h localhost
+./zappy_ai -p 4242 -n red -h localhost
+```
 
-For detailed guidelines and command references, refer to `zappy.pdf` and `zappyProtocole.pdf`.
+`-c` is the number of players allowed per team and `-f` the time unit (actions take `duration / f` seconds). Each AI forks new AI processes until its team has six players.
+
+Tests: Criterion for the server and the GUI, pytest for the AI.
+
+## Authors
+
+Adèle de Prémonville, Louis Chambon, Lucas Holczinger, Noah Le Veve and Hugo Pattein, Epitech project.
 
 ## License
 
