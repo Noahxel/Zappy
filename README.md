@@ -4,6 +4,8 @@ Welcome to **Zappy**.
 
 A network game where teams compete on a resource-rich map.
 
+Epitech group project.
+
 ## Language and Tools 🛠️
 
 ![C](https://img.shields.io/badge/-C-00599C?style=for-the-badge&logo=c&logoColor=white)
@@ -83,10 +85,6 @@ make
 `-c` is the number of players allowed per team and `-f` the time unit (actions take `duration / f` seconds). Each AI forks new AI processes until its team has six players.
 
 Tests: Criterion for the server and the GUI, pytest for the AI.
-
-## Authors
-
-Adèle de Prémonville, Louis Chambon, Lucas Holczinger, Noah Le Veve and Hugo Pattein, Epitech project.
 
 ## License
 
